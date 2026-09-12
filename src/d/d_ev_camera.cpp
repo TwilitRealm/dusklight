@@ -1956,6 +1956,7 @@ bool dCamera_c::gameOverEvCamera() {
     GameOverData* gover_p = (GameOverData*)mWork;
     daPy_py_c* mPlayer = (daPy_py_c*)mpPlayerActor;
     daMidna_c* mMidna = daPy_py_c::getMidnaActor();
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     if (mCurCamStyleTimer == 0) {
         gover_p->field_0x3c = (mPlayer->checkMidnaRide() && !mMidna->checkNoDraw());
@@ -2179,7 +2180,7 @@ bool dCamera_c::gameOverEvCamera() {
             mViewCache.mCenter = sp224;
             mViewCache.mEye = sp230;
             gover_p->field_0x0++;
-            mViewCache.mFovy = 75.0f;
+            mViewCache.mFovy = 75.0f IF_DUSK(* mFovRatio);
             bVar9 = true;
         }
         // fallthrough intentional.

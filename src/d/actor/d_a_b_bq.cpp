@@ -1200,6 +1200,7 @@ static void demo_camera(b_bq_class* i_this) {
     daPy_py_c* player = (daPy_py_c*)dComIfGp_getPlayer(0);
     fopAc_ac_c* tentacle = fopAcM_SearchByID(i_this->mTentacleIDs[i_this->field_0x123c]);
     e_mb_class* monkeybomb = (e_mb_class*)fopAcM_SearchByID(i_this->mMonkeyBombID);
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     cXyz spF0;
     cXyz spFC;
@@ -1230,7 +1231,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 3;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f;
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
         camera->mCamera.SetTrimSize(3);
 
@@ -1293,7 +1294,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 4;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 30.0f;
+        i_this->mDemoCamFovy = 30.0f IF_DUSK(* mFovRatio);
         i_this->field_0x129c = 0.0f;
 
         i_this->mMode++;
@@ -1414,7 +1415,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 11;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 50.0f;
+        i_this->mDemoCamFovy = 50.0f IF_DUSK(* mFovRatio);
 
         camera->mCamera.SetTrimSize(3);
 
@@ -1435,7 +1436,7 @@ static void demo_camera(b_bq_class* i_this) {
         }
 
         if (i_this->mDemoModeTimer == 50) {
-            i_this->mDemoCamFovy = 55.0f;
+            i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
             i_this->mDemoCamCenter.set(58.0f, 355.0f, 1800.0f);
             i_this->field_0x1264 = i_this->mDemoCamCenter;
@@ -1635,7 +1636,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 22;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f;
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
         camera->mCamera.SetTrimSize(3);
 
@@ -1695,7 +1696,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 31;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f;
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
         camera->mCamera.SetTrimSize(3);
 
@@ -1762,7 +1763,7 @@ static void demo_camera(b_bq_class* i_this) {
             cLib_addCalc2(&i_this->field_0x129c, 0.1f, 1.0f, 0.005f);
 
             if (i_this->mDemoModeTimer > (s16)(JREG_S(7) + 133)) {
-                cLib_addCalc2(&i_this->mDemoCamFovy, 30.0f, 0.5f, 4.0f);
+                cLib_addCalc2(&i_this->mDemoCamFovy, 30.0f IF_DUSK(* mFovRatio), 0.5f, 4.0f);
             }
         }
 
@@ -1776,7 +1777,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 35;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f;
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
         monkeybomb->mMode++;
         // fallthrough
@@ -1804,7 +1805,7 @@ static void demo_camera(b_bq_class* i_this) {
 
         i_this->mDemoMode = 51;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f;
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
         camera->mCamera.SetTrimSize(3);
 
@@ -1936,7 +1937,7 @@ static void demo_camera(b_bq_class* i_this) {
                 i_this->mDemoMode = 52;
                 i_this->field_0x129c = 0.0f;
                 i_this->mDemoModeTimer = 0;
-                i_this->mDemoCamFovy = 55.0f;
+                i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
             }
 
             if (i_this->mDemoModeTimer >= 480) {
@@ -2028,13 +2029,13 @@ static void demo_camera(b_bq_class* i_this) {
             }
 
             if (i_this->mDemoModeTimer >= 415) {
-                cLib_addCalc2(&i_this->mDemoCamFovy, 70.0f, 0.05f, 0.1f);
+                cLib_addCalc2(&i_this->mDemoCamFovy, 70.0f IF_DUSK(* mFovRatio), 0.05f, 0.1f);
             }
 
             if (i_this->mDemoModeTimer == 532) {
                 i_this->mDemoMode = 53;
                 i_this->mDemoModeTimer = 0;
-                i_this->mDemoCamFovy = 55.0f;
+                i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
 
                 i_this->mDemoCamCenter.set(1072.0f, 1121.0f, -379.0f);
                 i_this->mDemoCamEye.set(1320.0f, 1293.0f, -701.0f);

@@ -1,6 +1,6 @@
 /**
  * @file d_a_e_mk.cpp
- * 
+ *
 */
 
 #include "d/dolzel_rel.h" // IWYU pragma: keep
@@ -87,10 +87,10 @@ static int daE_MK_Draw(e_mk_class* i_this) {
     cXyz pos;
     if (i_this->unkFlag3 != 0) {
         pos.set(actor->current.pos.x, actor->current.pos.y + 50.0f + BREG_F(18), actor->current.pos.z);
-        i_this->shadowKey1 = dComIfGd_setShadow(i_this->shadowKey1, 1, model_p, &pos, 
-                                                 BREG_F(19) + 1200.0f, 0.0f, actor->current.pos.y, 
-                                                 i_this->acch.GetGroundH(), i_this->acch.m_gnd, 
-                                                 &i_this->actor.tevStr, 0, 1.0f, 
+        i_this->shadowKey1 = dComIfGd_setShadow(i_this->shadowKey1, 1, model_p, &pos,
+                                                 BREG_F(19) + 1200.0f, 0.0f, actor->current.pos.y,
+                                                 i_this->acch.GetGroundH(), i_this->acch.m_gnd,
+                                                 &i_this->actor.tevStr, 0, 1.0f,
                                                  dDlst_shadowControl_c::getSimpleTex());
     }
 
@@ -99,10 +99,10 @@ static int daE_MK_Draw(e_mk_class* i_this) {
         i_this->crownAnmP->entryDL();
         if (i_this->unkFlag1 != 0) {
             pos.set(i_this->crownPos.x, actor->current.pos.y + 50.0f + BREG_F(18), i_this->crownPos.z);
-            i_this->shadowKey2 = dComIfGd_setShadow(i_this->shadowKey2, 1, i_this->crownAnmP->getModel(), 
-                                                     &pos, BREG_F(19) + 500.0f, 0.0f, actor->current.pos.y, 
-                                                     i_this->acch.GetGroundH(), i_this->acch.m_gnd, 
-                                                     &i_this->actor.tevStr, 0, 1.0f, 
+            i_this->shadowKey2 = dComIfGd_setShadow(i_this->shadowKey2, 1, i_this->crownAnmP->getModel(),
+                                                     &pos, BREG_F(19) + 500.0f, 0.0f, actor->current.pos.y,
+                                                     i_this->acch.GetGroundH(), i_this->acch.m_gnd,
+                                                     &i_this->actor.tevStr, 0, 1.0f,
                                                      dDlst_shadowControl_c::getSimpleTex());
         }
     }
@@ -117,7 +117,7 @@ static int daE_MK_Draw(e_mk_class* i_this) {
 
 static void* s_obj_delete(void* i_actor, void* i_data) {
     UNUSED(i_data);
-    
+
     if (fopAcM_IsActor(i_actor)) {
         if (fopAcM_GetName(i_actor) == fpcNm_E_DB_e) {
             fopAc_ac_c* actor = (fopAc_ac_c*)i_actor;
@@ -209,7 +209,7 @@ static daPillar_c* search_hasira(e_mk_class* i_this) {
                     if (iVar1 == 0 || cM_rndF(1.0f) < 0.3f) {
                         rv = pillar_p;
                     }
-                    
+
                     iVar1++;
                 }
             }
@@ -236,7 +236,7 @@ static daPillar_c* search_hasira(e_mk_class* i_this) {
 
 static void* s_d_sub(void* i_actor, void* i_data) {
     UNUSED(i_data);
-    
+
     if ((fopAcM_IsActor(i_actor) && fopAcM_GetName(i_actor) == fpcNm_E_DB_e)) {
         e_db_class* actor = (e_db_class*)i_actor;
         if (actor->action == 10) {
@@ -272,7 +272,7 @@ static e_db_class* search_db(e_mk_class* i_this) {
             if (cM_rndF(1.0f) < 0.5f && abs_val > 500.0f && abs_val < dist) {
                 return actor_p;
             }
-            
+
             i++;
             if (i == target_info_count) {
                 i = 0;
@@ -332,7 +332,7 @@ static void e_mk_move(e_mk_class* i_this) {
                 i_this->mode = 3;
                 break;
             }
-            
+
             i_this->prevHasira = (daPillar_c*)i_this->hasira;
             i_this->hasira = search_hasira(i_this);
 
@@ -522,7 +522,7 @@ static void e_mk_shoot(e_mk_class* i_this) {
         if (frame == hREG_S(2) + 17) {
             i_this->unkFlag4 = 7;
         }
-        
+
         if (frame == hREG_S(3) + 27) {
             i_this->unkFlag4 = 1;
         }
@@ -722,7 +722,7 @@ static void e_mk_drop(e_mk_class* i_this) {
                 dComIfGs_onOneZoneSwitch(5, -1);
             }
             break;
-            
+
         case 3:
             if (frame == 22 || frame == 32) {
                 i_this->setSmokeFlag = 1;
@@ -738,7 +738,7 @@ static void e_mk_drop(e_mk_class* i_this) {
                 i_this->timer[0] = 150;
             }
             break;
-        
+
         case 4:
             if (i_this->timer[0] == 0) {
                 anm_init(i_this, dRes_INDEX_E_MK_BCK_MK_STANDUP_e, 5.0f, J3DFrameCtrl::EMode_NONE, 1.0f);
@@ -894,7 +894,7 @@ static void e_mk_s_demo(e_mk_class* i_this) {
             if (frame == hREG_S(4) + 8) {
                 i_this->boomerangStatus = 0;
             }
-    
+
             if (frame == TREG_S(5) + 14) {
                 i_this->mode = 6;
                 i_this->demoSubMode = 7;
@@ -992,13 +992,13 @@ static s8 e_mk_e_demo(e_mk_class* i_this) {
             if (i_this->acch.ChkGroundHit()) {
                 actor->speedF = 0.0f;
             }
-    
+
             if (frame == AREG_S(1) + 1 || frame == AREG_S(2) + 18) {
                 actor->speed.y = AREG_F(14) + 50.0f;
                 actor->speedF = AREG_F(13) + 30.0f;
                 i_this->sound.startCreatureSound(Z2SE_EN_MK_JUMP_START, 0, -1);
             }
-    
+
             work = STAGE_CENTER_POS - actor->current.pos;
             sqrt_val = JMAFastSqrt(work.x * work.x + work.z * work.z);
             if (sqrt_val < AREG_F(16) + 200.0f) {
@@ -1028,7 +1028,7 @@ static s8 e_mk_e_demo(e_mk_class* i_this) {
                 i_this->btpFrame = i_this->btpFrame - 12.0f;
               }
             }
-            
+
             if (i_this->timer[0] == 0) {
               actor->gravity = AREG_F(18) + -0.03f;
               if (actor->speed.y < AREG_F(19) + -1.0f) {
@@ -1124,7 +1124,7 @@ static s8 e_mk_e_demo(e_mk_class* i_this) {
       i_this->sound.startCreatureSound(Z2SE_EN_FM_FOOTNOTE, 0, -1);
       i_this->field_0xc98 = unk_flag;
     }
-    
+
     return rv;
 }
 
@@ -1279,6 +1279,7 @@ static void demo_camera_start(e_mk_class* i_this) {
     camera_process_class* camera1 = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_class* camera2 = (camera_class*)dComIfGp_getCamera(0);
     cXyz work, offset, offset_2, unused;
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 0:
@@ -1294,7 +1295,7 @@ static void demo_camera_start(e_mk_class* i_this) {
             camera1->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = 50.0f + NREG_F(10);
+            i_this->demoCamFovy = NREG_F(10) + 50.0f IF_DUSK(*mFovRatio);
             camera1->mCamera.SetTrimSize(3);
             i_this->field_0xc90 = 2500.0f + NREG_F(1);
 
@@ -1575,6 +1576,7 @@ static void demo_camera_end(e_mk_class* i_this) {
     fopAc_ac_c* boomerang_p = (fopAc_ac_c*)fopAcM_SearchByID(i_this->boomerangId);
     camera_process_class* camera = (camera_process_class*)dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, pos, unused_1, unused_2;
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 1:
@@ -1587,7 +1589,7 @@ static void demo_camera_end(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f;
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
             camera->mCamera.SetTrimSize(3);
             daPy_getPlayerActorClass()->changeOriginalDemo();
             boomerang_p->current.pos.y += 10000.0f;
@@ -1695,7 +1697,7 @@ static void demo_camera_end(e_mk_class* i_this) {
                 cLib_addCalc2(&i_this->camEye.z, pos.z, 0.1f, i_this->distToCamEyeTarget.z * i_this->camStepScale2);
                 cLib_addCalc2(&i_this->camStepScale2, 1.0f, 1.0f, NREG_F(4) + 0.1f);
             }
-            
+
             if (i_this->demoCamCounter == 40) {
                 Z2GetAudioMgr()->seStart(Z2SE_MK_DARK_INSECT_DEATH, &i_this->crownPos, 0, 0, 1.0f, 1.0f, -1.0f, -1.0f, 0);
             }
@@ -1782,7 +1784,7 @@ static void demo_camera_end(e_mk_class* i_this) {
             MtxPosition(&work, &i_this->camEye);
             i_this->camEye += STAGE_CENTER_POS;
             break;
-        
+
         case 9:
             cMtx_YrotS(*calc_mtx, STAGE_ANGLE_Y);
             work.x = AREG_F(0) + 5500.0f;
@@ -1877,7 +1879,7 @@ static void demo_camera_end(e_mk_class* i_this) {
                 dComIfGp_getEvent()->setPtT(boomerang_p);
             }
 
-            if (i_this->demoCamCounter == (s16)(KREG_S(9) + 250)) {                
+            if (i_this->demoCamCounter == (s16)(KREG_S(9) + 250)) {
                 i_this->demoSubMode = 20;
                 i_this->demoCamCounter = 0;
             }
@@ -1997,6 +1999,7 @@ static void demo_camera_r04(e_mk_class* i_this) {
     fopAc_ac_c* boomerang_p = fopAcM_SearchByID(i_this->boomerangId);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, pos, unused, unused2;
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     npc_ks_class* monkey_p = (npc_ks_class*)fpcM_Search(s_ks_sub, i_this);
     if (monkey_p == NULL) {
@@ -2014,7 +2017,7 @@ static void demo_camera_r04(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f;
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
             camera->mCamera.SetTrimSize(3);
 
             daPy_getPlayerActorClass()->changeOriginalDemo();
@@ -2089,7 +2092,7 @@ static void demo_camera_r04(e_mk_class* i_this) {
             i_this->mode = 2;
             monkey_p->mode = 20;
             break;
-        
+
         case 4:
             cLib_addCalc2(&i_this->camCenter.z, actor->current.pos.z, 0.2f, 50.0f);
             cLib_addCalc2(&i_this->camCenter.y, actor->current.pos.y + 220.0f + ZREG_F(7), 0.2f, 50.0f);
@@ -2263,6 +2266,7 @@ static void demo_camera_bohit(e_mk_class* i_this) {
     daPy_py_c* player = (daPy_py_c *)dComIfGp_getPlayer(0);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, unused_1, unused_2, unused_3;
+    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 1:
@@ -2275,7 +2279,7 @@ static void demo_camera_bohit(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f;
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
             camera->mCamera.SetTrimSize(3);
 
             cMtx_YrotS(*calc_mtx, actor->shape_angle.y);
@@ -2321,7 +2325,7 @@ static void demo_camera(e_mk_class* i_this) {
         case e_mk_class::DEMO_MODE_START:
             demo_camera_start(i_this);
             break;
-        
+
         case e_mk_class::DEMO_MODE_END:
             demo_camera_end(i_this);
             break;
@@ -2406,7 +2410,7 @@ static void action(e_mk_class* i_this) {
         case e_mk_class::ACT_WAIT:
             e_mk_wait(i_this);
             break;
-        
+
         case e_mk_class::ACT_MOVE:
             e_mk_move(i_this);
             break;
@@ -2491,16 +2495,16 @@ static void action(e_mk_class* i_this) {
 
 static void anm_se_set(e_mk_class* i_this) {
     fopEn_enemy_c* actor = (fopEn_enemy_c*)&i_this->actor;
-    
+
     static u16 bo_eno_1[2] = {
         dPa_RM(ID_ZI_S_MKDEMO_BOOM_WAIT_A),
         dPa_RM(ID_ZI_S_MKDEMO_BOOM_WAIT_B),
-    };    
-    
+    };
+
     static u16 bo_eno_0[4] = {
-        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_A), 
-        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_B), 
-        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_C), 
+        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_A),
+        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_B),
+        dPa_RM(ID_ZI_S_MKDEMO_BOOM_TAME_C),
         dPa_RM(ID_ZI_S_MKDEMO_BOOM_FLASH_A),
     };
 
@@ -2716,7 +2720,7 @@ static int daE_MK_Execute(e_mk_class* i_this) {
         i_this->crownAnmP->play(NULL, 0, 0);
         i_this->crownAnmP->modelCalc();
     }
-    
+
     if (i_this->boomerangStatus != 0) {
         MTXCopy(i_this->anmP->getModel()->getAnmMtx(MK_JNT_HAND_R_3_e), mDoMtx_stack_c::get());
         mDoMtx_stack_c::scaleM(l_HIO.boomerang_ratio, l_HIO.boomerang_ratio, l_HIO.boomerang_ratio);
@@ -2947,7 +2951,7 @@ static int daE_MK_Create(fopAc_ac_c* i_actor) {
                 mk->dbId2 = fopAcM_createChild(fpcNm_E_DB_e, fopAcM_GetID(i_actor), i_parameters,
                                                         &sp30, fopAcM_GetRoomNo(i_actor), NULL,
                                                         NULL, -1, NULL);
-                
+
                 fopAcM_OnStatus(i_actor, 0x4000);
             }
         }
