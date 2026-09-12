@@ -774,7 +774,7 @@ static void demo_camera(e_th_class* i_this) {
             i_this->mTimers[1] = 10;
         }
 
-        cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(*customFovRatio), 0.1f, 0.2f);
+        cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* customFovRatio), 0.1f, 0.2f);
 
         if (i_this->mDemoCamTimer >= 20 && i_this->mDemoCamTimer == 20) {
             daPy_getPlayerActorClass()->changeDemoMode(0x17, 1, 2, 0);

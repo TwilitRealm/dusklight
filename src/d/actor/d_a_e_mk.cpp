@@ -1295,7 +1295,7 @@ static void demo_camera_start(e_mk_class* i_this) {
             camera1->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 50.0f IF_DUSK(*customFovRatio);
+            i_this->demoCamFovy = NREG_F(10) + 50.0f IF_DUSK(* customFovRatio);
             camera1->mCamera.SetTrimSize(3);
             i_this->field_0xc90 = 2500.0f + NREG_F(1);
 

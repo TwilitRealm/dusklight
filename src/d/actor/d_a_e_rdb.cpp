@@ -1283,7 +1283,7 @@ static void demo_camera(e_rdb_class* i_this) {
         cLib_addCalc2(&i_this->mDemoCamCenter.y, sp4c.y, 0.2f, 10.0f);
         cLib_addCalc2(&i_this->mDemoCamCenter.z, sp4c.z, 0.2f, 10.0f);
         cLib_addCalc2(&i_this->mDemoCamEye.y, 170.0f, 0.2f, 10.0f);
-        cLib_addCalc2(&i_this->mDemoCamFovy, 70.0f IF_DUSK(*customFovRatio), 0.05f, 0.25f);
+        cLib_addCalc2(&i_this->mDemoCamFovy, 70.0f IF_DUSK(* customFovRatio), 0.05f, 0.25f);
         if (i_this->field_0x10aa >= 70 && !dMsgObject_isTalkNowCheck()) {
             i_this->mDemoMode = 13;
             i_this->field_0x10aa = 0;
@@ -1348,7 +1348,7 @@ static void demo_camera(e_rdb_class* i_this) {
         cam_3d_morf(i_this, 0.1f);
         cLib_addCalc2(&i_this->field_0x10f8, 0.05f, 1.0f, 0.005f);
         if (i_this->field_0x10aa >= 40) {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 25.0f IF_DUSK(*customFovRatio), 0.05f, 0.5f);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 25.0f IF_DUSK(* customFovRatio), 0.05f, 0.5f);
         }
 
         if (i_this->field_0x10aa == 179) {
