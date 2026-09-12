@@ -1956,7 +1956,7 @@ bool dCamera_c::gameOverEvCamera() {
     GameOverData* gover_p = (GameOverData*)mWork;
     daPy_py_c* mPlayer = (daPy_py_c*)mpPlayerActor;
     daMidna_c* mMidna = daPy_py_c::getMidnaActor();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     if (mCurCamStyleTimer == 0) {
         gover_p->field_0x3c = (mPlayer->checkMidnaRide() && !mMidna->checkNoDraw());
@@ -2141,8 +2141,8 @@ bool dCamera_c::gameOverEvCamera() {
 
             gover_p->field_0x0++;
             gover_p->field_0x4 = 0.0f;
-            IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-            mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+            IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+            mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         }
         // fallthrough
         case 3: {
@@ -2180,7 +2180,7 @@ bool dCamera_c::gameOverEvCamera() {
             mViewCache.mCenter = sp224;
             mViewCache.mEye = sp230;
             gover_p->field_0x0++;
-            mViewCache.mFovy = 75.0f IF_DUSK(* mFovRatio);
+            mViewCache.mFovy = 75.0f IF_DUSK(* customFovRatio);
             bVar9 = true;
         }
         // fallthrough intentional.
@@ -2231,8 +2231,8 @@ bool dCamera_c::gameOverEvCamera() {
             mViewCache.mCenter = sp224;
             mViewCache.mEye = sp230;
             bVar9 = true;
-            IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-            mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+            IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+            mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
             ++gover_p->field_0x0;
         }
         // fallthrough
@@ -3735,8 +3735,8 @@ bool dCamera_c::digHoleEvCamera() {
                 sp7c = sp70 + cStack_138.Xyz();
 
                 if (!lineBGCheck(&sp70, &sp7c, 0x4007)) {
-                    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-                    mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+                    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+                    mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
                     mViewCache.mCenter = sp70;
                     mViewCache.mDirection = cStack_138;
                     mViewCache.mEye = sp7c;
@@ -3804,8 +3804,8 @@ bool dCamera_c::digHoleEvCamera() {
                 mViewCache.mCenter = digHole->field_0x14;
                 mViewCache.mEye = digHole->field_0x20;
                 mViewCache.mDirection.Val(mViewCache.mEye - mViewCache.mCenter);
-                IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-                mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+                IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+                mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
             }
         }
     }

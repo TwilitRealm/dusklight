@@ -825,7 +825,7 @@ static void demo_camera(e_hzelda_class* i_this) {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_process_class* unused = dComIfGp_getCamera(0);
     daPy_py_c* player = (daPy_py_c*)dComIfGp_getPlayer(0);
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     cXyz offset;
     cXyz unused2;
@@ -844,7 +844,7 @@ static void demo_camera(e_hzelda_class* i_this) {
 
         camera->mCamera.Stop();
         i_this->mDemoMode = 2;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         i_this->mDemoTimer = 0;
         camera->mCamera.SetTrimSize(3);
         a_this->current.pos.set(0.0f, 500.0f, -2000.0f);

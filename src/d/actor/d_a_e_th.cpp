@@ -699,7 +699,7 @@ static void demo_camera(e_th_class* i_this) {
     daPy_py_c* player = (daPy_py_c*)dComIfGp_getPlayer(0);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_process_class* camera0 = dComIfGp_getCamera(0);
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
     cXyz sp8C;
     cXyz sp80;
     cXyz sp74;
@@ -718,7 +718,7 @@ static void demo_camera(e_th_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoCamMode = 2;
         i_this->mDemoCamTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         camera->mCamera.SetTrimSize(3);
 
         daPy_getPlayerActorClass()->changeOriginalDemo();
@@ -741,7 +741,7 @@ static void demo_camera(e_th_class* i_this) {
             if (i_this->mDemoCamTimer == 90) {
                 i_this->mDemoCamMode = 3;
                 i_this->mDemoCamTimer = 0;
-                i_this->mDemoCamFovy = 30.0f IF_DUSK(* mFovRatio);
+                i_this->mDemoCamFovy = 30.0f IF_DUSK(* customFovRatio);
                 i_this->mDemoCamCenter.set(0.0f, 180.0f, -1043.0f);
                 i_this->mDemoCamEye.set(0.0f, 84.0f, -1344.0f);
                 daPy_getPlayerActorClass()->changeDemoMode(0x48, 0, 0, 0);
@@ -750,7 +750,7 @@ static void demo_camera(e_th_class* i_this) {
         break;
     case 3:
         if (i_this->mDemoCamTimer > 20) {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* mFovRatio), 0.1f, 0.2f * i_this->field_0xd88);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* customFovRatio), 0.1f, 0.2f * i_this->field_0xd88);
             cLib_addCalc2(&i_this->field_0xd88, 1.0f, 1.0f, 0.05f);
 
             if (i_this->mDemoCamTimer == 145) {
@@ -774,7 +774,7 @@ static void demo_camera(e_th_class* i_this) {
             i_this->mTimers[1] = 10;
         }
 
-        cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(*mFovRatio), 0.1f, 0.2f);
+        cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(*customFovRatio), 0.1f, 0.2f);
 
         if (i_this->mDemoCamTimer >= 20 && i_this->mDemoCamTimer == 20) {
             daPy_getPlayerActorClass()->changeDemoMode(0x17, 1, 2, 0);
@@ -843,7 +843,7 @@ static void demo_camera(e_th_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoCamMode = 11;
         i_this->mDemoCamTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         i_this->field_0xd78 = 0.0f;
         i_this->field_0xd88 = 0.0f;
         camera->mCamera.SetTrimSize(3);
@@ -979,7 +979,7 @@ static void demo_camera(e_th_class* i_this) {
         i_this->mDemoCamCenter += player->current.pos;
 
         if (i_this->mDemoCamTimer > 50) {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 25.0f IF_DUSK(* mFovRatio), 0.1f, i_this->field_0xd88);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 25.0f IF_DUSK(* customFovRatio), 0.1f, i_this->field_0xd88);
             cLib_addCalc2(&i_this->field_0xd78, -55.0f, 0.1f, 1.9f * i_this->field_0xd88);
             cLib_addCalc2(&i_this->field_0xd88, 1.0f, 1.0f, 0.05f);
 

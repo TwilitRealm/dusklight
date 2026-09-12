@@ -1420,7 +1420,7 @@ void daE_DT_c::executeDeath() {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz offset, disappear_pos;
     daPy_py_c* player = daPy_getPlayerActorClass();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (mMode) {
     case 0:
@@ -1464,7 +1464,7 @@ void daE_DT_c::executeDeath() {
             player->changeDemoMode(4, 1, 0, 0);
             mCamEye.set(150.0f, 100.0f, 800.0f);
             mCamCenter = eyePos;
-            mCamFovy = 55.0f IF_DUSK(* mFovRatio);
+            mCamFovy = 55.0f IF_DUSK(* customFovRatio);
             camera->mCamera.SetTrimSize(3);
             attention_info.flags = 0;
             setBck(ANM_DEAD, J3DFrameCtrl::EMode_NONE, 3.0f, 1.0f);
@@ -1601,7 +1601,7 @@ void daE_DT_c::executeOpening() {
     int i;
     BOOL in_sight, create_otama, bVar1;
     fopAc_ac_c* otama;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (mMode) {
     case 0:
@@ -1743,7 +1743,7 @@ void daE_DT_c::executeOpening() {
             mDoMtx_stack_c::YrotS(shape_angle.y + 0x7c00);
             mDoMtx_stack_c::transM(0.0f, 3000.0f, 1700.0f);
             mDoMtx_stack_c::multVecZero(&mCamEye);
-            mCamFovy = 55.0f IF_DUSK(* mFovRatio);
+            mCamFovy = 55.0f IF_DUSK(* customFovRatio);
             mCamBank = 0;
         }
         break;
@@ -1817,7 +1817,7 @@ void daE_DT_c::executeOpening() {
             player->setPlayerPosAndAngle(&vec1, shape_angle.y + 0x8000, 0);
             mCamCenter.set(0.0f, 3112.0f, 243.0f);
             mCamEye.set(-150.0f, 150.0f, 1600.0f);
-            mCamFovy = 115.0f IF_DUSK(* mFovRatio);
+            mCamFovy = 115.0f IF_DUSK(* customFovRatio);
             mDemoJump = true;
         }
         break;
@@ -1826,7 +1826,7 @@ void daE_DT_c::executeOpening() {
         mSound.startCreatureSoundLevel(Z2SE_EN_DT_FALLING, 0, -1);
         mDemoJump = false;
         mCamCenter = vec2;
-        cLib_chaseF(&mCamFovy, 70.0f IF_DUSK(* mFovRatio), 1.0f);
+        cLib_chaseF(&mCamFovy, 70.0f IF_DUSK(* customFovRatio), 1.0f);
 
         if (mAcch.ChkGroundHit()) {
             setLargeWaterEffect();
@@ -1845,7 +1845,7 @@ void daE_DT_c::executeOpening() {
         cLib_chasePos(&mCamCenter, vec2, 100.0f);
         vec1.set(-100.0f, 50.0f, 1550.0f);
         cLib_chasePos(&mCamEye, vec1, 100.0f);
-        cLib_chaseF(&mCamFovy, 70.0f IF_DUSK(* mFovRatio), 1.5f);
+        cLib_chaseF(&mCamFovy, 70.0f IF_DUSK(* customFovRatio), 1.5f);
         if (mTimer == 1) {
             player->changeDemoMode(23, 1, 0, 0);
         }
@@ -1864,7 +1864,7 @@ void daE_DT_c::executeOpening() {
             mMode = 20;
             mCamCenter.set(100.0f, 300.0f, 350.0f);
             mCamEye.set(800.0f, 800.0f, -500.0f);
-            mCamFovy = 70.0f IF_DUSK(* mFovRatio);
+            mCamFovy = 70.0f IF_DUSK(* customFovRatio);
             field_0x704 = 0;
         }
         break;
@@ -1888,14 +1888,14 @@ void daE_DT_c::executeOpening() {
                     vec1.y += 100.0f;
                     mCamCenter = vec1;
                     mCamEye.set(1000.0f, 300.0f, 1700.0f);
-                    mCamFovy = 40.0f IF_DUSK(* mFovRatio);
+                    mCamFovy = 40.0f IF_DUSK(* customFovRatio);
                 }
             }
         }
         break;
 
     case 30:
-        cLib_chaseF(&mCamFovy, 20.0f IF_DUSK(* mFovRatio), 1.0f);
+        cLib_chaseF(&mCamFovy, 20.0f IF_DUSK(* customFovRatio), 1.0f);
         if (mDemoID != -1) {
             fopAcM_SearchByID(mDemoID, &otama);
             if (otama != NULL) {
@@ -1915,7 +1915,7 @@ void daE_DT_c::executeOpening() {
         break;
 
     case 32:
-        cLib_chaseF(&mCamFovy, 20.0f IF_DUSK(* mFovRatio), 1.0f);
+        cLib_chaseF(&mCamFovy, 20.0f IF_DUSK(* customFovRatio), 1.0f);
         if (mDemoID != -1) {
             fopAcM_SearchByID(mDemoID, &otama);
             if (otama != NULL) {

@@ -807,7 +807,7 @@ static void demo_camera(obj_so_class* i_this) {
     fopAc_ac_c* a_this = &i_this->actor;
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz sp30, sp3c;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->mDemoMode) {
         case 1:
@@ -828,7 +828,7 @@ static void demo_camera(obj_so_class* i_this) {
             MtxPosition(&sp30, &i_this->mDemoCamEye);
             i_this->mDemoCamEye.x += a_this->current.pos.x;
             i_this->mDemoCamEye.z += a_this->current.pos.z;
-            i_this->mDemoCamFovy = 40.0f IF_DUSK(* mFovRatio);
+            i_this->mDemoCamFovy = 40.0f IF_DUSK(* customFovRatio);
             // fallthrough
         case 2:
             sp3c.set(12459.0f, 3152.0f, 4628.0f);

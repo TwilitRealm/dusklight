@@ -1110,7 +1110,7 @@ static void demo_camera(e_gb_class* i_this) {
     camera_process_class* camera2 = dComIfGp_getCamera(0);
     fopAc_ac_c* player = (fopAc_ac_c*)dComIfGp_getPlayer(0);
     cXyz work, pos, sp34, sp40;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoMode) {
     case 1: {
@@ -1122,7 +1122,7 @@ static void demo_camera(e_gb_class* i_this) {
 
         camera->mCamera.Stop();
         i_this->demoMode = 2;
-        i_this->demoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->demoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         i_this->demoCounter = 0;
         camera->mCamera.SetTrimSize(3);
         daPy_getPlayerActorClass()->changeOriginalDemo();
@@ -1167,7 +1167,7 @@ static void demo_camera(e_gb_class* i_this) {
         i_this->demoCamCenterTargetDist.z = fabsf(i_this->demoCamCenterTarget.z - i_this->demoCamCenter.z);
         i_this->demoCamStepScale = 0.0f;
         i_this->demoMode = 3;
-        i_this->demoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->demoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         i_this->demoCounter = 0;
         // fallthrough
     case 3:
@@ -1260,7 +1260,7 @@ static void demo_camera(e_gb_class* i_this) {
 
         camera->mCamera.Stop();
         i_this->demoMode = 11;
-        i_this->demoCamFovy = 55.0 IF_DUSK(* mFovRatio);
+        i_this->demoCamFovy = 55.0 IF_DUSK(* customFovRatio);
         i_this->demoCounter = 0;
         camera->mCamera.SetTrimSize(3);
         // fallthrough

@@ -1017,7 +1017,7 @@ static void demo_camera(b_gm_class* i_this) {
     cXyz spB0;
     cXyz spA4;
     s8 sp10 = 0;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->mDemoMode) {
     case 1:
@@ -1030,7 +1030,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 2;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
 
         player->changeOriginalDemo();
         player->changeDemoMode(daPy_demo_c::DEMO_LOOK_AROUND_e, 0, 0, 0);
@@ -1116,7 +1116,7 @@ static void demo_camera(b_gm_class* i_this) {
                     i_this->field_0x1cdc = 0.0f;
                 }
 
-                cLib_addCalc2(&i_this->mDemoCamFovy, 40.0f IF_DUSK(* mFovRatio), 0.2f, i_this->field_0x1cdc);
+                cLib_addCalc2(&i_this->mDemoCamFovy, 40.0f IF_DUSK(* customFovRatio), 0.2f, i_this->field_0x1cdc);
                 cLib_addCalc2(&i_this->field_0x1cdc, 1.0f, 1.0f, 0.05f);
 
                 if (i_this->mDemoModeTimer == 280) {
@@ -1134,9 +1134,9 @@ static void demo_camera(b_gm_class* i_this) {
                     a_this->field_0x566 = 1;
                 }
             } else if (i_this->mDemoModeTimer >= 205) {
-                cLib_addCalc2(&i_this->mDemoCamFovy, 10.0f IF_DUSK(* mFovRatio), 0.2f, 3.0f);
+                cLib_addCalc2(&i_this->mDemoCamFovy, 10.0f IF_DUSK(* customFovRatio), 0.2f, 3.0f);
             } else if (i_this->mDemoModeTimer >= 85) {
-                cLib_addCalc2(&i_this->mDemoCamFovy, 20.0f IF_DUSK(* mFovRatio), 0.05f, i_this->field_0x1cdc * 5.0f);
+                cLib_addCalc2(&i_this->mDemoCamFovy, 20.0f IF_DUSK(* customFovRatio), 0.05f, i_this->field_0x1cdc * 5.0f);
                 cLib_addCalc2(&i_this->field_0x1cdc, 1.0f, 1.0f, 0.02f);
             }
 
@@ -1163,7 +1163,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 11;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
 
         camera->mCamera.SetTrimSize(3);
         i_this->field_0x1ce0 = 900.0f;
@@ -1205,7 +1205,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 21;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
 
         camera->mCamera.SetTrimSize(3);
         i_this->field_0x1cdc = 0.0f;
@@ -1244,7 +1244,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 31;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         camera->mCamera.SetTrimSize(3);
 
         i_this->field_0x1cdc = 0.0f;
@@ -1308,7 +1308,7 @@ static void demo_camera(b_gm_class* i_this) {
 
         i_this->mDemoMode = 32;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 65.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 65.0f IF_DUSK(* customFovRatio);
     case 32:
         cMtx_YrotS(*calc_mtx, player->shape_angle.y + 8000);
         spC8.x = 0.0f;
@@ -1351,9 +1351,9 @@ static void demo_camera(b_gm_class* i_this) {
         }
 
         if (i_this->mDemoModeTimer < 90) {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* mFovRatio), 0.05f, 0.1f);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* customFovRatio), 0.05f, 0.1f);
         } else {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 45.0f IF_DUSK(* mFovRatio), 0.1f, 0.5f);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 45.0f IF_DUSK(* customFovRatio), 0.1f, 0.5f);
         }
 
         if (i_this->mDemoModeTimer == 130) {
@@ -1368,7 +1368,7 @@ static void demo_camera(b_gm_class* i_this) {
         break;
     case 33:
         if (i_this->mDemoModeTimer >= 60) {
-            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* mFovRatio), 0.02f, 0.1f);
+            cLib_addCalc2(&i_this->mDemoCamFovy, 55.0f IF_DUSK(* customFovRatio), 0.02f, 0.1f);
         }
 
         cam_3d_morf(i_this, 0.1f);
@@ -1398,7 +1398,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 41;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         camera->mCamera.SetTrimSize(3);
 
         i_this->field_0x1cdc = 0.0f;
@@ -1510,7 +1510,7 @@ static void demo_camera(b_gm_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoMode = 51;
         i_this->mDemoModeTimer = 0;
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
 
         camera->mCamera.SetTrimSize(3);
         i_this->field_0x1cdc = 0.0f;
@@ -1538,7 +1538,7 @@ static void demo_camera(b_gm_class* i_this) {
         if (i_this->mDemoModeTimer == 60) {
             i_this->mDemoMode = 41;
             i_this->mDemoModeTimer = 40;
-            i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+            i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
             camera->mCamera.SetTrimSize(3);
             i_this->field_0x1cdc = 0.0f;
 

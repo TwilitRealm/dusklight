@@ -593,8 +593,8 @@ void dCamera_c::initialize(camera_class* i_camera, fopAc_ac_c* i_player, u32 i_c
         mDirection = mViewCache.mDirection;
         mControlledYaw = mViewCache.mDirection.U().Inv();
 
-        IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-        mViewCache.mFovy = mFovy = 60.0f IF_DUSK(* mFovRatio);
+        IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+        mViewCache.mFovy = mFovy = 60.0f IF_DUSK(* customFovRatio);
         mUp.set(0.0f, 1.0f, 0.0f);
         mViewCache.mBank = mBank = cSAngle::_0;
     }
@@ -1259,8 +1259,8 @@ bool dCamera_c::Run() {
 #endif
     }
 
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
-    mFovy = mViewCache.mFovy IF_DUSK(* mFovRatio);
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    mFovy = mViewCache.mFovy IF_DUSK(* customFovRatio);
     mBank = mViewCache.mBank;
     bumpCheck(mBumpCheckFlags);
 
@@ -5334,7 +5334,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
     bool sp5D = true;
     daAlink_c* player = (daAlink_c*)mpPlayerActor;
     int val;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     if (mCurCamStyleTimer == 0) {
         talk->field_0x0 = 'TALK';
@@ -5869,7 +5869,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
 
         mViewCache.mCenter.y = sp14F0.y + talk->field_0x1c.y;
         mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-        mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         hideActor(actor2_sp428);
         break;
     }
@@ -5928,7 +5928,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
             mStyleSettle.mFinished = true;
             mViewCache.mCenter.y = sp14F0.y + talk->field_0x1c.y;
             mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-            mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+            mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         }
 
         hideActor(actor2_sp420);
@@ -5987,7 +5987,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
 
         mViewCache.mCenter.y = sp14F0.y + talk->field_0x1c.y;
         mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-        mViewCache.mFovy = 50.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 50.0f IF_DUSK(* customFovRatio);
         hideActor(actor2_sp418);
         break;
     }
@@ -6044,7 +6044,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
 
         mViewCache.mCenter.y = sp14F0.y + talk->field_0x1c.y;
         mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-        mViewCache.mFovy = 45.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 45.0f IF_DUSK(* customFovRatio);
         hideActor(actor2_sp410);
         break;
     }
@@ -6514,7 +6514,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
             mViewCache.mDirection.U(mViewCache.mDirection.U() + sp258);
         }
 
-        mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         break;
     }
 
@@ -6557,7 +6557,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
                 }
             }
 
-            mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+            mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         }
         break;
 
@@ -6702,7 +6702,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
                 mViewCache.mDirection.U(mViewCache.mDirection.U() + sp248);
             }
 
-            mViewCache.mFovy = 60.0f IF_DUSK(* mFovRatio);
+            mViewCache.mFovy = 60.0f IF_DUSK(* customFovRatio);
         }
         break;
 
@@ -6748,7 +6748,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
         mViewCache.mDirection.Val(140.0f, cSAngle(-20.0f), cSAngle(-40.0f) + directionOf(actor1_sp374));
         mStyleSettle.mFinished = true;
         mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-        mViewCache.mFovy = 58.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 58.0f IF_DUSK(* customFovRatio);
         break;
     }
 
@@ -6768,7 +6768,7 @@ bool dCamera_c::talktoCamera(s32 param_0) {
 
         mViewCache.mCenter.y += talk->field_0x1c.y;
         mViewCache.mEye = mViewCache.mCenter + mViewCache.mDirection.Xyz();
-        mViewCache.mFovy = 58.0f IF_DUSK(* mFovRatio);
+        mViewCache.mFovy = 58.0f IF_DUSK(* customFovRatio);
         break;
     }
 

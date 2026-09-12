@@ -399,7 +399,7 @@ void daE_PM_c::SetGakkiEffect() {
 bool daE_PM_c::CameraSet() {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     dCamera_c* camera_body = dCam_getBody();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     if (!eventInfo.checkCommandDemoAccrpt()) {
         fopAcM_orderPotentialEvent(this, 2, 0xffff, 0);
@@ -407,7 +407,7 @@ bool daE_PM_c::CameraSet() {
     }
 
     camera->mCamera.Stop();
-    mCamFovY = 65.0f IF_DUSK(* mFovRatio);
+    mCamFovY = 65.0f IF_DUSK(* customFovRatio);
     mCamCenter = camera_body->Center();
     mCamCenterTarget = mCamCenter;
     mCamCenterTarget2 = mCamCenter;

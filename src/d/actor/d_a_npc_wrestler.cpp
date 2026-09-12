@@ -2157,7 +2157,7 @@ void daNpcWrestler_c::initDemoCamera_ArenaSide() {
 bool daNpcWrestler_c::sumouReady(void* param_1) {
     daPy_py_c* player = daPy_getPlayerActorClass();
     dCamera_c* camBody = dCam_getBody();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (field_0xe96) {
         case 0:
@@ -2226,7 +2226,7 @@ bool daNpcWrestler_c::sumouReady(void* param_1) {
                         field_0xe84++;
                     }
 
-                    mDemoCamFovy = 45.0f IF_DUSK(* mFovRatio);
+                    mDemoCamFovy = 45.0f IF_DUSK(* customFovRatio);
                     mDoMtx_stack_c::transS(mDemoCam.mDemoCamCenter);
                     mDoMtx_stack_c::YrotM(field_0xe5e);
                     mDemoCam.mDemoCamEye.set(0.0f, 50.0f, -field_0xbd8->field_0xb0);
@@ -3929,7 +3929,7 @@ bool daNpcWrestler_c::demoSumouWin(void* param_1) {
     daPy_py_c* player = daPy_getPlayerActorClass();
     dCamera_c* camBody = dCam_getBody();
     f32 fVar1;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (field_0xe96) {
         case 0:
@@ -4006,7 +4006,7 @@ bool daNpcWrestler_c::demoSumouWin(void* param_1) {
                         mDemoCam.mDemoCamCenter = current.pos;
                         mDemoCam.mDemoCamCenter.y += 50.0f;
                         mDemoCam.field_0x18.set(mDemoCam.mDemoCamCenter.x, mDemoCam.mDemoCamCenter.y + 100.0f, mDemoCam.mDemoCamCenter.z);
-                        mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+                        mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
 
                         player->setSumouLoseHeadUp();
                         field_0xe80 = 20;
@@ -4053,7 +4053,7 @@ bool daNpcWrestler_c::demoSumouLose(void* param_1) {
     daPy_py_c* player = daPy_getPlayerActorClass();
     dCamera_c* camBody = dCam_getBody();
     f32 fVar1, fVar2, fVar3;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (field_0xe96) {
         case 0:
@@ -4138,7 +4138,7 @@ bool daNpcWrestler_c::demoSumouLose(void* param_1) {
                     mDemoCam.mDemoCamCenter = *player->getViewerCurrentPosP();
                     mDemoCam.mDemoCamCenter.y += 30.0f;
                     mDemoCam.field_0x18.set(mDemoCam.mDemoCamCenter.x, mDemoCam.mDemoCamCenter.y + 100.0f, mDemoCam.mDemoCamCenter.z);
-                    mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+                    mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
 
                     player->changeOriginalDemo();
                     player->changeDemoMode(0x31, 1, 0, 0);
@@ -4189,7 +4189,7 @@ bool daNpcWrestler_c::demoSumouLose(void* param_1) {
 bool daNpcWrestler_c::demoSumouWin2(void* param_1) {
     daPy_py_c* player = daPy_getPlayerActorClass();
     dCamera_c* camBody = dCam_getBody();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
     f32 fVar1;
 
     switch (field_0xe96) {
@@ -4251,7 +4251,7 @@ bool daNpcWrestler_c::demoSumouWin2(void* param_1) {
                         mDemoCam.mDemoCamCenter = current.pos;
                         mDemoCam.mDemoCamCenter.y += 50.0f;
                         mDemoCam.field_0x18.set(mDemoCam.mDemoCamCenter.x, mDemoCam.mDemoCamCenter.y + 100.0f, mDemoCam.mDemoCamCenter.z);
-                        mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+                        mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
 
                         player->setSumouLoseHeadUp();
                         field_0xe80 = 20;
@@ -4300,7 +4300,7 @@ bool daNpcWrestler_c::demoSumouLose2(void* param_1) {
     dCamera_c* camBody = dCam_getBody();
     int iVar1;
     f32 fVar1, fVar2, fVar3;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (field_0xe96) {
         case 0:
@@ -4385,7 +4385,7 @@ bool daNpcWrestler_c::demoSumouLose2(void* param_1) {
                     mDemoCam.mDemoCamCenter = *player->getViewerCurrentPosP();
                     mDemoCam.mDemoCamCenter.y += 30.0f;
                     mDemoCam.field_0x18.set(mDemoCam.mDemoCamCenter.x, mDemoCam.mDemoCamCenter.y + 100.0f, mDemoCam.mDemoCamCenter.z);
-                    mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+                    mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
 
                     player->changeOriginalDemo();
                     player->changeDemoMode(0x31, 1, 0, 0);
@@ -4439,7 +4439,7 @@ bool daNpcWrestler_c::demoSumouUnilateralWin(void* param_1) {
     daPy_py_c* player = daPy_getPlayerActorClass();
     dCamera_c* camBody = dCam_getBody();
     f32 fVar1;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (field_0xe96) {
         case 0:
@@ -4512,7 +4512,7 @@ bool daNpcWrestler_c::demoSumouUnilateralWin(void* param_1) {
                         mDemoCam.mDemoCamCenter = current.pos;
                         mDemoCam.mDemoCamCenter.y += 50.0f;
                         mDemoCam.field_0x18.set(mDemoCam.mDemoCamCenter.x, mDemoCam.mDemoCamCenter.y + 100.0f, mDemoCam.mDemoCamCenter.z);
-                        mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+                        mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
 
                         player->setSumouLoseHeadUp();
                         field_0xe80 = 20;

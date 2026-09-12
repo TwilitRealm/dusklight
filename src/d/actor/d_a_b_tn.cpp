@@ -1826,7 +1826,7 @@ void daB_TN_c::executeOpening() {
     cXyz sp7c, sp34;
     daPy_py_c* player = daPy_getPlayerActorClass();
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     fopAcM_searchPlayerDistance(this);
 
@@ -1865,7 +1865,7 @@ void daB_TN_c::executeOpening() {
         Z2GetAudioMgr()->bgmStreamPlay();
 
         mActionMode2 = ACTION2_3_e;
-        mCamFovY = 60.0f IF_DUSK(* mFovRatio);
+        mCamFovY = 60.0f IF_DUSK(* customFovRatio);
         field_0x724 = 380.0f;
         field_0x720 = 0x1000;
         mCamCenter.set(current.pos.x, current.pos.y + 220.0f, current.pos.z);
@@ -2680,7 +2680,7 @@ void daB_TN_c::executeChangeDemo() {
     cXyz sp28, sp34, sp40;
     daPy_py_c* player = daPy_getPlayerActorClass();
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (mActionMode2) {
     case ACTION2_0_e:
@@ -2696,7 +2696,7 @@ void daB_TN_c::executeChangeDemo() {
         camera->mCamera.SetTrimSize(3);
 
         mTimer1 = 30;
-        mCamFovY = 55.0f IF_DUSK(* mFovRatio);
+        mCamFovY = 55.0f IF_DUSK(* customFovRatio);
         field_0x724 = 380.0f;
         field_0x720 = 0x1000;
         mCamCenter.set(0.0f, -179.0f, -342.0f);
@@ -4181,7 +4181,7 @@ void daB_TN_c::executeYoroke() {
 void daB_TN_c::executeEnding() {
     daPy_py_c* player = daPy_getPlayerActorClass();
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
     cXyz sp1c, sp28;
 
     switch (mActionMode2) {
@@ -4213,7 +4213,7 @@ void daB_TN_c::executeEnding() {
             }
         }
 
-        mCamFovY = 55.0f IF_DUSK(* mFovRatio);
+        mCamFovY = 55.0f IF_DUSK(* customFovRatio);
         field_0x724 = 450.0f;
         field_0x720 = 0x1000;
         mCamCenter.set(-5.0f, -217.0f, -61.0f);

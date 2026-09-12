@@ -1279,7 +1279,7 @@ static void demo_camera_start(e_mk_class* i_this) {
     camera_process_class* camera1 = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_class* camera2 = (camera_class*)dComIfGp_getCamera(0);
     cXyz work, offset, offset_2, unused;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 0:
@@ -1295,7 +1295,7 @@ static void demo_camera_start(e_mk_class* i_this) {
             camera1->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 50.0f IF_DUSK(*mFovRatio);
+            i_this->demoCamFovy = NREG_F(10) + 50.0f IF_DUSK(*customFovRatio);
             camera1->mCamera.SetTrimSize(3);
             i_this->field_0xc90 = 2500.0f + NREG_F(1);
 
@@ -1576,7 +1576,7 @@ static void demo_camera_end(e_mk_class* i_this) {
     fopAc_ac_c* boomerang_p = (fopAc_ac_c*)fopAcM_SearchByID(i_this->boomerangId);
     camera_process_class* camera = (camera_process_class*)dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, pos, unused_1, unused_2;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 1:
@@ -1589,7 +1589,7 @@ static void demo_camera_end(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* customFovRatio);
             camera->mCamera.SetTrimSize(3);
             daPy_getPlayerActorClass()->changeOriginalDemo();
             boomerang_p->current.pos.y += 10000.0f;
@@ -1999,7 +1999,7 @@ static void demo_camera_r04(e_mk_class* i_this) {
     fopAc_ac_c* boomerang_p = fopAcM_SearchByID(i_this->boomerangId);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, pos, unused, unused2;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     npc_ks_class* monkey_p = (npc_ks_class*)fpcM_Search(s_ks_sub, i_this);
     if (monkey_p == NULL) {
@@ -2017,7 +2017,7 @@ static void demo_camera_r04(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* customFovRatio);
             camera->mCamera.SetTrimSize(3);
 
             daPy_getPlayerActorClass()->changeOriginalDemo();
@@ -2266,7 +2266,7 @@ static void demo_camera_bohit(e_mk_class* i_this) {
     daPy_py_c* player = (daPy_py_c *)dComIfGp_getPlayer(0);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     cXyz work, unused_1, unused_2, unused_3;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->demoSubMode) {
         case 1:
@@ -2279,7 +2279,7 @@ static void demo_camera_bohit(e_mk_class* i_this) {
             camera->mCamera.Stop();
             i_this->demoSubMode = 2;
             i_this->demoCamCounter = 0;
-            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* mFovRatio);
+            i_this->demoCamFovy = NREG_F(10) + 55.0f IF_DUSK(* customFovRatio);
             camera->mCamera.SetTrimSize(3);
 
             cMtx_YrotS(*calc_mtx, actor->shape_angle.y);

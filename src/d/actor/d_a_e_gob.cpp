@@ -1641,7 +1641,7 @@ static void demo_camera(e_gob_class* i_this) {
     daPy_py_c* player = (daPy_py_c*)dComIfGp_getPlayer(0);
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_process_class* camera0 = dComIfGp_getCamera(0);
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     cXyz sp94;
     cXyz sp88;
@@ -1664,7 +1664,7 @@ static void demo_camera(e_gob_class* i_this) {
         i_this->mDemoCamMode = 2;
         i_this->mDemoCamTimer = 0;
 
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         camera->mCamera.SetTrimSize(3);
         i_this->mDemoCamCenter.set(-104.0f, 2205.0f, 1078.0f);
         i_this->mDemoCamEye.set(-175.0f, 2246.0f, 1418.0f);
@@ -1823,7 +1823,7 @@ static void demo_camera(e_gob_class* i_this) {
         camera->mCamera.Stop();
         i_this->mDemoCamMode = 0xC;
         i_this->mDemoCamTimer = 0;
-        i_this->mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
         camera->mCamera.SetTrimSize(3);
         actor->speed.y = 0.0f;
         actor->current.pos.x = 0.0f;
@@ -1933,7 +1933,7 @@ static void demo_camera(e_gob_class* i_this) {
         // fallthrough
     case 15:
         if (i_this->mDemoCamTimer == 2) {
-            i_this->mDemoCamFovy = 60.0f IF_DUSK(* mFovRatio);
+            i_this->mDemoCamFovy = 60.0f IF_DUSK(* customFovRatio);
             i_this->mDemoCamCenter.set(-2218.0f, 3100.0f, 1256.0f);
             i_this->mDemoCamEye.set(-2486.0f, 3256.0f, 1418.0f);
             mDoGph_gInf_c::fadeIn(0.1f, g_blackColor);

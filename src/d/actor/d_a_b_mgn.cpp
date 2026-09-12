@@ -2533,7 +2533,7 @@ void daB_MGN_c::executeOpening() {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     daPy_py_c* player = daPy_getPlayerActorClass();
     J3DModelData* modelData = mpMgnModelMorf->getModel()->getModelData();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     cXyz spB8(-7.0f, 0.0f, -1045.0f);
     cXyz work;
@@ -2582,7 +2582,7 @@ void daB_MGN_c::executeOpening() {
         mDemoCamCenter.set(-7.0f, 227.0f, -1312.0f - field_0xadc);
         mDemoCamEye.set(-114.0f, 150.0f, 2690.0f);
 
-        mDemoCamFovy = 40.0f IF_DUSK(* mFovRatio);
+        mDemoCamFovy = 40.0f IF_DUSK(* customFovRatio);
         mDemoCamEyeStep = 170.0f;
 
         onBodyCo();
@@ -2825,7 +2825,7 @@ void daB_MGN_c::executeOpening() {
 void daB_MGN_c::executeDeath() {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     daPy_py_c* player = daPy_getPlayerActorClass();
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
     cXyz sp60;
     cXyz sp54;
     cXyz sp48(-300.0f, 0.0f, -2500.0f);
@@ -2873,7 +2873,7 @@ void daB_MGN_c::executeDeath() {
         mDemoCamCenter.set(0.0f, 300.0f, -500.0f);
         mDemoCamCenter += sp48;
 
-        mDemoCamFovy = 68.0f IF_DUSK(* mFovRatio);
+        mDemoCamFovy = 68.0f IF_DUSK(* customFovRatio);
         field_0xa9c = 10;
 
         sp54.set(0.0f, 0.0f, 0.0f);

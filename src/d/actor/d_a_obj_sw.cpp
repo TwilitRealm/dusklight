@@ -288,7 +288,7 @@ static void demo_camera(obj_sw_class* i_this) {
     camera_process_class* camera = dComIfGp_getCamera(dComIfGp_getPlayerCameraID(0));
     camera_process_class* zero_camera_p = dComIfGp_getCamera(0);
     cXyz sp24, sp30;
-    IF_DUSK(float mFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
+    IF_DUSK(float customFovRatio = dusk::getSettings().game.cameraFieldOfView.getValue() / 60.0f;)
 
     switch (i_this->mDemoMode) {
     case 0:
@@ -327,7 +327,7 @@ static void demo_camera(obj_sw_class* i_this) {
         }
 
         player->setPlayerPosAndAngle(&i_this->field_0x598, a_this->current.angle.y + 0x8000, 0);
-        i_this->mDemoCamFovy = 55.0f IF_DUSK(* mFovRatio);
+        i_this->mDemoCamFovy = 55.0f IF_DUSK(* customFovRatio);
         i_this->field_0x8e8.z = -800.0f;
         i_this->field_0x8e8.x = 300.0f;
         i_this->field_0x8e8.y = -200.0f;
