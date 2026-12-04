@@ -271,9 +271,8 @@ static DUSK_CONSTEXPR int DUSK_CONST* l_loadRes_list[4] = {
     l_loadRes_GRO0,
 };
 
-static DUSK_CONSTEXPR int l_loadObj_list[2][2] = {
-    {1, 2},
-    {-1, 1},
+static DUSK_CONSTEXPR int l_loadObj_list[1][4] = {
+    {1, 2, -1, 1},
 };
 
 static DUSK_CONSTEXPR char DUSK_CONST* l_resNames[3] = {
