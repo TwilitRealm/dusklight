@@ -951,7 +951,7 @@ void dFlower_packet_c::draw() {
             bool open = false;
             u32 emitted = 0;
             for (dFlower_data_c* flower = first; flower != nullptr; flower = flower->mp_next) {
-                if (cLib_checkBit<u8>(flower->m_state, 4) ||
+                if ((!dusk::getSettings().game.noActorDistanceCull && cLib_checkBit<u8>(flower->m_state, 4)) ||
                     cLib_checkBit<u8>(flower->m_state, 0x40))
                 {
                     continue;
@@ -1034,7 +1034,7 @@ void dFlower_packet_c::draw() {
             u32 emitted = 0;
             int idx = 0;
             for (dFlower_data_c* flower = first; flower != NULL; flower = flower->mp_next, idx++) {
-                if (cLib_checkBit<u8>(flower->m_state, 4) ||
+                if ((!dusk::getSettings().game.noActorDistanceCull && cLib_checkBit<u8>(flower->m_state, 4)) ||
                     !cLib_checkBit<u8>(flower->m_state, 0x40))
                 {
                     continue;

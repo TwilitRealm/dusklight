@@ -855,7 +855,7 @@ void dGrass_packet_c::draw() {
             bool open = false;
             u32 emitted = 0;
             for (dGrass_data_c* blade = first; blade != NULL; blade = blade->mp_next) {
-                if (cLib_checkBit<u8>(blade->field_0x01, 2)) {
+                if (!dusk::getSettings().game.noActorDistanceCull && cLib_checkBit<u8>(blade->field_0x01, 2)) {
                     continue;  // clipped
                 }
                 if (blade->field_0x02 < -1) {
@@ -910,7 +910,7 @@ void dGrass_packet_c::draw() {
         if (hasRegrowing) {
             GXSetVtxDescv(l_vtxDescList);
             for (dGrass_data_c* blade = first; blade != NULL; blade = blade->mp_next) {
-                if (blade->field_0x02 >= -1 || cLib_checkBit<u8>(blade->field_0x01, 2)) {
+                if (blade->field_0x02 >= -1 || (!dusk::getSettings().game.noActorDistanceCull && cLib_checkBit<u8>(blade->field_0x01, 2))) {
                     continue;
                 }
 

@@ -1031,6 +1031,13 @@ s32 fopAcM_cullingCheck(fopAc_ac_c const* i_actor) {
 #if AVOID_UB
     Mtx concat_mtx;
 #endif
+
+#if TARGET_PC
+    if (dusk::getSettings().game.noActorDistanceCull) {
+        return FALSE;
+    }
+#endif
+
     if (fopAcM_GetMtx(i_actor) == NULL) {
         mtx_p = j3dSys.getViewMtx();
     } else {
