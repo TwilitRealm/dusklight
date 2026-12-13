@@ -241,6 +241,7 @@ struct UserSettings {
         ConfigVar<bool> noActorDistanceCull;
 
         // Graphics
+        ConfigVar<int> cameraFieldOfView;
         ConfigVar<BloomMode> bloomMode;
         ConfigVar<float> bloomMultiplier;
         ConfigVar<DepthOfFieldMode> depthOfFieldMode;
