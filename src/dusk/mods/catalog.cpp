@@ -107,6 +107,9 @@ std::string make_url(const Query& query) {
     if (!query.includeNatives) {
         append_query(url, "include_natives", "false");
     }
+    if (query.humanOnly) {
+        append_query(url, "human_only", "true");
+    }
     return url;
 }
 

@@ -193,6 +193,13 @@ public:
             append_text(append(endorsements, "icon"), material_icon("favorite"));
             append_text_element(endorsements, "span", format_count(mod.endorsements));
         }
+
+        if (mod.humanMade) {
+            auto* humanMade = append(meta, "stat");
+            append_text(append(humanMade, "icon"), material_icon("loyalty"));
+            append_text_element(humanMade, "span", "Human-made");
+        }
+
         mStatus = append(meta, "small");
         mStatus->SetClass("size", true);
 
@@ -971,7 +978,20 @@ void ModBrowser::build_content(Rml::Element* content) {
                 }
             },
     });
-    for (auto* control : {search.root(), category.root(), sort.root(), device.root()}) {
+    auto& humanOnly = filters.add_item<BoolButton>(BoolButton::Props{
+        .key = "Human-made only",
+        .icon = "loyalty",
+        .getValue = [this] { return mQuery.humanOnly; },
+        .setValue =
+            [this](bool value) {
+                if (mQuery.humanOnly != value) {
+                    mQuery.humanOnly = value;
+                    mQuery.page = 1;
+                    begin_fetch(FocusTarget::HumanOnly);
+                }
+            },
+    });
+    for (auto* control : {search.root(), category.root(), sort.root(), device.root(), humanOnly.root()}) {
         control->SetClass("compact", true);
     }
 
@@ -1095,6 +1115,9 @@ void ModBrowser::build_content(Rml::Element* content) {
         break;
     case FocusTarget::Device:
         focus = &device;
+        break;
+    case FocusTarget::HumanOnly:
+        focus = &humanOnly;
         break;
     case FocusTarget::Results:
         focus = resultFocus;

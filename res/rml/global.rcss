@@ -106,6 +106,10 @@ icon.download-done {
     decorator: text("&#xf091;" center center);
 }
 
+icon.loyalty {
+    decorator: text("&#xe89a;" center center);
+}
+
 mod-icon {
     display: block;
     flex: 0 0 auto;
