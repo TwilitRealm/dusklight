@@ -525,6 +525,39 @@ SettingsWindow::SettingsWindow(bool prelaunch) : mPrelaunch(prelaunch) {
                                  "Changes require a restart.");
                 });
             if (data::manager().capabilities().canChangeLocation &&
+                borealis::file_select::capabilities().canOpenFolder) {
+                leftPane.register_control(
+                    leftPane
+                        .add_select_button({
+                            .key = "TPHD Content Path",
+                            .getValue =
+                                [] {
+                                    const auto& path = prelaunch_state().configuredTphdContentPath;
+                                    std::string display;
+                                    if (path.empty()) {
+                                        display = "(none)";
+                                    } else {
+                                        display = borealis::io::display_name(path);
+                                        if (display.empty()) {
+                                            display = path;
+                                        }
+                                    }
+                                    return display;
+                                },
+                            .isModified =
+                                [] {
+                                    const auto& state = prelaunch_state();
+                                    const auto& active = state.activeTphdContentPath;
+                                    return !active.empty() && state.configuredTphdContentPath != active;
+                                },
+                        })
+                        .on_pressed([] { open_tphd_folder_picker(); }),
+                    rightPane, [](Pane& pane) {
+                        pane.add_rml("Set the path to a Twilight Princess HD content directory to enable TPHD features.<br/><br/>"
+                                     "Changes require a restart.");
+                    });
+            }
+            if (data::manager().capabilities().canChangeLocation &&
                 borealis::file_select::capabilities().canOpenFolder)
             {
                 leftPane.register_control(

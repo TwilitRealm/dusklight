@@ -479,6 +479,20 @@ void file_dialog_callback(borealis::file_select::Result result) {
     begin_disc_verification(result.locations.front());
 }
 
+void folder_dialog_callback(borealis::file_select::Result result) {
+    auto& state = prelaunch_state();
+    if (result.status != borealis::file_select::Status::Selected || result.locations.empty()) {
+        if (result.status == borealis::file_select::Status::Failed) {
+            PrelaunchLog.warn("Folder selection failed: {}", result.message);
+        }
+        return;
+    }
+
+    state.configuredTphdContentPath = result.locations.front();
+    getSettings().backend.tphdContentPath.setValue(state.configuredTphdContentPath);
+    config::save();
+}
+
 std::vector<const gamemode::GameMode*> carousel_game_modes() {
     const auto& registered = gamemode::getGameModeManager().getRegisteredGameModes();
     std::vector<const gamemode::GameMode*> modes;
@@ -782,6 +796,8 @@ void ensure_initialized() noexcept {
     state.activeDiscPath = state.configuredDiscPath;
     state.configuredDiscValidation =
         verification_from_config(getSettings().backend.isoVerification.getValue());
+    state.configuredTphdContentPath = getSettings().backend.tphdContentPath;
+    state.activeTphdContentPath = state.configuredTphdContentPath;
     state.initialLanguage = getSettings().game.language;
     state.initialGraphicsBackend = getSettings().backend.graphicsBackend;
     state.initialCardFileType = getSettings().backend.cardFileType;
@@ -800,9 +816,21 @@ void open_iso_picker() noexcept {
         &file_dialog_callback);
 }
 
+void open_tphd_folder_picker() noexcept {
+    ensure_initialized();
+    borealis::file_select::open_folder(
+        {
+            .parentWindow = aurora::window::get_sdl_window(),
+        },
+        &folder_dialog_callback);
+}
+
 bool is_restart_pending() noexcept {
     const auto& state = prelaunch_state();
     if (!state.activeDiscPath.empty() && state.configuredDiscPath != state.activeDiscPath) {
+        return true;
+    }
+    if (state.configuredTphdContentPath != state.activeTphdContentPath) {
         return true;
     }
     if (data::is_data_path_restart_pending()) {
