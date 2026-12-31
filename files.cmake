@@ -1676,6 +1676,8 @@ set(DUSK_FILES
         src/dusk/ui/warp.hpp
         src/dusk/ui/window.cpp
         src/dusk/ui/window.hpp
+        src/dusk/tphd/assets.cpp
+        src/dusk/tphd/assets.hpp
         src/dusk/version.cpp
         src/dusk/utilities.cpp
         src/helpers/batch.cpp

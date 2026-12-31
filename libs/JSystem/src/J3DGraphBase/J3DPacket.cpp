@@ -1,13 +1,14 @@
 #include "JSystem/JSystem.h" // IWYU pragma: keep
 
-#include "JSystem/J3DGraphBase/J3DPacket.h"
+#include <cstring>
+#include <os.h>
 #include "JSystem/J3DGraphAnimator/J3DModel.h"
 #include "JSystem/J3DGraphBase/J3DDrawBuffer.h"
 #include "JSystem/J3DGraphBase/J3DMaterial.h"
+#include "JSystem/J3DGraphBase/J3DPacket.h"
 #include "JSystem/J3DGraphBase/J3DShapeMtx.h"
 #include "JSystem/JKernel/JKRHeap.h"
-#include <os.h>
-#include <cstring>
+#include "dusk/tphd/assets.hpp"
 #include "global.h"
 
 #if TARGET_PC
@@ -232,6 +233,13 @@ void J3DMatPacket::draw() {
     packet->mpModel->getVertexBuffer()->setArray();
 #endif
     packet->getShape()->loadPreDrawSetting();
+
+#if DUSK_TPHD
+    if (dusk::tphd::is_enabled()) {
+        const J3DPolygonOffset* offset = mpMaterial->getPEBlock()->getPolygonOffset();
+        GX2SetPolygonOffset(offset->mFrontOffset, offset->mFrontScale, offset->mBackOffset, offset->mBackScale, offset->mClamp);
+    }
+#endif
 
     while (packet != NULL) {
         if (packet->getDisplayListObj() != NULL) {

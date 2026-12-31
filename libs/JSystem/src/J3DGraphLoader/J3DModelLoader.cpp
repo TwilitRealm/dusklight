@@ -102,6 +102,9 @@ J3DModelData* J3DModelLoader::load(void const* i_data, u32 i_flags) {
             case 'JNT1':
                 readJoint((J3DJointBlock*)block);
                 break;
+#if DUSK_TPHD
+            case 'MAT4':
+#endif
             case 'MAT3':
                 readMaterial((J3DMaterialBlock*)block, (s32)i_flags);
                 break;
@@ -146,6 +149,9 @@ J3DMaterialTable* J3DModelLoader::loadMaterialTable(void const* i_data) {
     J3DModelBlock const* block = data->mBlocks;
     for (u32 block_no = 0; block_no < data->mBlockNum; block_no++) {
         switch (block->mBlockType) {
+#if DUSK_TPHD
+            case 'MAT4':
+#endif
             case 'MAT3':
                 readMaterialTable((J3DMaterialBlock*)block, flags);
                 break;
@@ -211,6 +217,9 @@ J3DModelData* J3DModelLoader::loadBinaryDisplayList(void const* i_data, u32 i_fl
                 readMaterialDL((J3DMaterialDLBlock*)block, i_flags);
                 modifyMaterial(i_flags);
                 break;
+#if DUSK_TPHD
+            case 'MAT4':
+#endif
             case 'MAT3':
                 flags = 0x50100000;
                 flags |= (i_flags & 0x3000000);
@@ -309,7 +318,24 @@ static GXVtxAttrFmtList getFmt(GXVtxAttrFmtList* i_fmtList, GXAttr i_attr) {
         }
     }
 
+#if DUSK_TPHD
+    // tphd bmds occasionally have vertex arrays without a format entry.
+    // use defaults from J3DSys::initGX as a fallback
+    GXVtxAttrFmtList def{};
+    def.attr = i_attr;
+    def.frac = 0;
+
+    if (i_attr == GX_VA_POS)               { def.cnt = GX_POS_XYZ; def.type = GX_F32; }
+    else if (i_attr == GX_VA_NRM)          { def.cnt = GX_NRM_XYZ; def.type = GX_F32; }
+    else if (i_attr == GX_VA_NBT)          { def.cnt = GX_NRM_NBT; def.type = GX_F32; }
+    else if (i_attr >= GX_VA_CLR0 &&
+             i_attr <= GX_VA_CLR1)         { def.cnt = GX_CLR_RGBA; def.type = GX_RGBA8; }
+    else                                   { def.cnt = GX_TEX_ST;  def.type = GX_F32; }
+
+    return def;
+#else
     OSPanic(__FILE__, __LINE__, "Unable to find vertex attribute format!");
+#endif
 }
 #endif
 

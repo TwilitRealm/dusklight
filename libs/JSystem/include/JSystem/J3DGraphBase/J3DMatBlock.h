@@ -1793,6 +1793,11 @@ public:
     virtual void setDither(u8 const*) {}
     virtual void setDither(u8) {}
     virtual u8 getDither() const { return 0; }
+#if DUSK_TPHD
+    virtual void setPolygonOffset(J3DPolygonOffset const*) {}
+    virtual void setPolygonOffset(J3DPolygonOffset const&) {}
+    virtual J3DPolygonOffset* getPolygonOffset() { return NULL; }
+#endif
     virtual u32 getFogOffset() const { return 0; }
     virtual void setFogOffset(u32) {}
     virtual ~J3DPEBlock() {}
@@ -1952,6 +1957,11 @@ public:
     }
     virtual void setDither(u8 dither) { mDither = dither; }
     virtual u8 getDither() const { return mDither; }
+#if DUSK_TPHD
+    virtual void setPolygonOffset(J3DPolygonOffset const* offset) { mPolygonOffset = *offset; }
+    virtual void setPolygonOffset(J3DPolygonOffset const& offset) { mPolygonOffset = offset; }
+    virtual J3DPolygonOffset* getPolygonOffset() { return &mPolygonOffset; }
+#endif
     virtual u32 getFogOffset() const { return mFogOffset; }
     virtual void setFogOffset(u32 fogOffset) { mFogOffset = fogOffset; }
     virtual ~J3DPEBlockFull() {}
@@ -1962,6 +1972,9 @@ public:
     /* 0x38 */ J3DZMode mZMode;
     /* 0x3A */ u8 mZCompLoc;
     /* 0x3B */ u8 mDither;
+#if DUSK_TPHD
+    /* 0x3C */ J3DPolygonOffset mPolygonOffset;
+#endif
     /* 0x3C */ u32 mFogOffset;
 };  // Size: 0x40
 

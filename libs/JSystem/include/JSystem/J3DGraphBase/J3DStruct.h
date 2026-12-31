@@ -9,6 +9,16 @@
 
 #include "helpers/endian.h"
 
+#if DUSK_TPHD
+struct J3DPolygonOffset {
+    /* 0x00 */ BE(f32) mFrontOffset;
+    /* 0x04 */ BE(f32) mFrontScale;
+    /* 0x08 */ BE(f32) mBackOffset;
+    /* 0x0C */ BE(f32) mBackScale;
+    /* 0x10 */ BE(f32) mClamp;
+};  // Size: 0x14
+#endif
+
 /**
  * @ingroup jsystem-j3d
  *

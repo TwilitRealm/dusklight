@@ -46,6 +46,12 @@ struct J3DMaterialInitData {
     /* 0x14A */ BE(u16) mNBTScaleIdx;
 }; // size 0x14C
 
+#if DUSK_TPHD
+struct J3DMaterialInitData_v4 : J3DMaterialInitData {
+    /* 0x14C */ BE(u16) mPolygonOffsetIdx;
+}; // size 0x14E
+#endif
+
 /**
  * @ingroup jsystem-j3d
  * 
@@ -142,9 +148,22 @@ public:
     const u8 newDither(int) const;
     J3DNBTScale newNBTScale(int) const;
 
+#if DUSK_TPHD
+    J3DPolygonOffset newPolygonOffset(int) const;
+    J3DMaterialInitData* getMaterialInitData(u16) const;
+#endif
+
     u16 getMaterialID(int idx) const { return mpMaterialID[idx]; }
+
+#if DUSK_TPHD
+    u8 getMaterialMode(int idx) const { return getMaterialInitData(idx)->mMaterialMode; }
+#else
     u8 getMaterialMode(int idx) const { return mpMaterialInitData[mpMaterialID[idx]].mMaterialMode; }
-    
+#endif
+
+#if DUSK_TPHD
+    /* 0x00 */ u16 mVersion;
+#endif
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ BE(u16)* mpMaterialID;
@@ -175,6 +194,9 @@ public:
     /* 0x6C */ u8* mpZCompLoc;
     /* 0x70 */ u8* mpDither;
     /* 0x74 */ J3DNBTScaleInfo* mpNBTScaleInfo;
+#if DUSK_TPHD
+    /* 0x7C */ J3DPolygonOffset* mpPolygonOffsetInfo;
+#endif
     /* 0x78 */ J3DDisplayListInit* mpDisplayListInit;
     /* 0x7C */ J3DPatchingInfo* mpPatchingInfo;
     /* 0x80 */ J3DCurrentMtxInfo* mpCurrentMtxInfo;

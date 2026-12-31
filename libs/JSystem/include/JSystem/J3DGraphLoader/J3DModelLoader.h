@@ -135,6 +135,12 @@ struct J3DMaterialBlock : public J3DModelBlock {
     /* 0x80 */ OFFSET_PTR_V0 mpNBTScaleInfo;
 };
 
+#ifdef DUSK_TPHD
+struct J3DMaterialBlock_v4 : public J3DMaterialBlock {
+    /* 0x84 */ OFFSET_PTR_V0 mpPolygonOffsetInfo;
+};
+#endif
+
 /**
  * @ingroup jsystem-j3d
  * 
