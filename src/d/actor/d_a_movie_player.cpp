@@ -23,7 +23,7 @@
 #include <cstring>
 
 #if TARGET_PC
-#include "dusk/layout.hpp"
+#include "dusk/version.hpp"
 #include "dusk/os.h"
 #include "helpers/gx_helper.h"
 
@@ -3239,6 +3239,11 @@ static void daMP_THPGXYuv2RgbSetup(const GXRenderModeObj* rmode) {
 
     w = rmode->fbWidth;
     h = rmode->efbHeight;
+
+#ifdef TARGET_PC
+    GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    C_MTXOrtho(m, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+#else
     var_f31 = 0.0f;
 
     #if WIDESCREEN_SUPPORT
@@ -3246,9 +3251,10 @@ static void daMP_THPGXYuv2RgbSetup(const GXRenderModeObj* rmode) {
         var_f31 = (rmode->efbHeight - (h * 808.0f) / 608.0f) * 0.5f;
     }
     #endif
-
     GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
     C_MTXOrtho(m, var_f31, h - var_f31, 0.0f, w, 0.0f, -1.0f);
+#endif
+    
     GXSetProjection(m, GX_ORTHOGRAPHIC);
     GXSetViewport(0.0f, 0.0f, w, h, 0.0f, 1.0f);
     GXSetScissor(0, 0, w, h);
@@ -3274,8 +3280,8 @@ static void daMP_THPGXYuv2RgbSetup(const GXRenderModeObj* rmode) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT7, GX_VA_POS, GX_CLR_RGBA, GX_RGBA4, 0);
-    GXSetVtxAttrFmt(GX_VTXFMT7, GX_VA_TEX0, GX_CLR_RGBA, GX_RGBX8, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT7, GX_VA_POS, GX_POS_XYZ, DUSK_IF_ELSE(GX_F32, GX_S16), 0);
+    GXSetVtxAttrFmt(GX_VTXFMT7, GX_VA_TEX0, GX_TEX_ST, DUSK_IF_ELSE(GX_F32, GX_U16), 0);
     GXSetNumTevStages(4);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_C0);
@@ -3322,6 +3328,66 @@ static void daMP_THPGXYuv2RgbSetup(const GXRenderModeObj* rmode) {
     GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
 }
 
+#ifdef TARGET_PC
+static void daMP_THPGXYuv2RgbDraw(u8* y_data, u8* u_data, u8* v_data, s16 textureWidth, s16 textureHeight, f32 frameAr, f32 srcHeight, bool flip) {
+    TGXTexObj tobj0;
+    TGXTexObj tobj1;
+    TGXTexObj tobj2;
+
+    GXInitTexObj(&tobj0, y_data, textureWidth, textureHeight, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&tobj0, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    GXLoadTexObj(&tobj0, GX_TEXMAP0);
+
+    GXInitTexObj(&tobj1, u_data, textureWidth >> 1, textureHeight >> 1, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&tobj1, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    GXLoadTexObj(&tobj1, GX_TEXMAP1);
+
+    GXInitTexObj(&tobj2, v_data, textureWidth >> 1, textureHeight >> 1, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&tobj2, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    GXLoadTexObj(&tobj2, GX_TEXMAP2);
+
+    const auto renderAr = mDoGph_gInf_c::getAspect();
+
+    f32 x, y, w, h;
+    const auto arRatio = frameAr / renderAr;
+    if (arRatio < 1.0f) {
+        // window is wider than frame
+        w = arRatio;
+        h = 1.0f;
+        x = 0.5f - w * 0.5f;
+        y = 0.0f;
+    } else {
+        // window is narrower than frame
+        w = 1.0f;
+        h = 1.0f / arRatio;
+        x = 0.0f;
+        y = 0.5f - h * 0.5f;
+    }
+
+    // flip texcoords horizontally if desired
+    const auto srcL = flip ? 1.0f : 0.0f;
+    const auto srcR = 1.0f - srcL;
+
+    // vertical crop
+    const auto srcT = 0.5f - srcHeight * 0.5f;
+    const auto srcB = 1.0f - srcT;
+
+    GXBegin(GX_QUADS, GX_VTXFMT7, 4);
+        GXPosition3f32(x, y, 0);
+        GXTexCoord2f32(srcL, srcT);
+        GXPosition3f32(x + w, y, 0);
+        GXTexCoord2f32(srcR, srcT);
+        GXPosition3f32(x + w, y + h, 0);
+        GXTexCoord2f32(srcR, srcB);
+        GXPosition3f32(x, y + h, 0);
+        GXTexCoord2f32(srcL, srcB);
+    GXEnd();
+
+    GXDestroyTexObj(&tobj0);
+    GXDestroyTexObj(&tobj1);
+    GXDestroyTexObj(&tobj2);
+}
+#else
 static void daMP_THPGXYuv2RgbDraw(u8* y_data, u8* u_data, u8* v_data, s16 x,
                                   s16 y, s16 textureWidth, s16 textureHeight, s16 polygonWidth,
                                   s16 polygonHeight) {
@@ -3351,13 +3417,8 @@ static void daMP_THPGXYuv2RgbDraw(u8* y_data, u8* u_data, u8* v_data, s16 x,
     GXPosition3s16(x, y + polygonHeight, 0);
     GXTexCoord2u16(0, 1);
     GXEnd();
-
-#if TARGET_PC
-    GXDestroyTexObj(&tobj0);
-    GXDestroyTexObj(&tobj1);
-    GXDestroyTexObj(&tobj2);
-#endif
 }
+#endif
 
 static u16 daMP_VolumeTable[] = {
     0x0000, 0x0002, 0x0008, 0x0012, 0x0020, 0x0032, 0x0049, 0x0063,
@@ -4062,6 +4123,61 @@ static int daMP_THPPlayerPause() {
     return 0;
 }
 
+#ifdef TARGET_PC
+static const bool isWideFrame(u32 frame) {
+    constexpr auto kWideFrameRanges = std::to_array<std::pair<u32, u32>>({
+        // frames where the GC movie is letterboxed relative to the Wii movie
+        {0, 1801},
+        {2212, 2383},
+        {3464, 3778}
+    });
+    return std::ranges::any_of(kWideFrameRanges, [frame](const auto& range) {
+        const auto [begin, end] = range;
+        return frame >= begin && frame < end;
+    });
+}
+
+static int daMP_THPPlayerDrawCurrentFrame(const GXRenderModeObj* rmode) {
+    s32 frame;
+	if (daMP_ActivePlayer.open && daMP_ActivePlayer.state != 0 && daMP_ActivePlayer.dispTextureSet != NULL) {
+        frame = (daMP_ActivePlayer.dispTextureSet->frameNumber + daMP_ActivePlayer.initReadFrame) 
+            % daMP_ActivePlayer.header.numFrames;
+
+        constexpr auto kFullscreenAr = 608.0f / 448.0f;
+        constexpr auto kWidescreenAr = 808.0f / 448.0f;
+        constexpr auto kCropHeight = kFullscreenAr / kWidescreenAr;
+        
+        const auto isGcn = dusk::version::isGcn();
+
+        const auto isLetterboxed = isGcn && isWideFrame(frame);
+        const auto isFullscreen = isGcn && !isLetterboxed;
+
+        const auto frameAr = isFullscreen ? kFullscreenAr : kWidescreenAr;
+        const auto srcHeight = isLetterboxed ? kCropHeight : 1.0f;
+        
+        // Wii movie is mirrored, so make it match the user's mirror mode setting
+        const auto isMirror = dusk::getSettings().game.enableMirrorMode.getValue();
+        const auto flip = isGcn == isMirror; // XNOR
+                
+		daMP_THPGXYuv2RgbSetup(rmode);
+        daMP_THPGXYuv2RgbDraw(daMP_ActivePlayer.dispTextureSet->ytexture,
+                                daMP_ActivePlayer.dispTextureSet->utexture,
+                                daMP_ActivePlayer.dispTextureSet->vtexture,
+                                daMP_ActivePlayer.videoInfo.xSize,
+                                daMP_ActivePlayer.videoInfo.ySize, 
+                                frameAr, srcHeight, flip);
+		daMP_THPGXRestore();
+        
+        if (mDoGph_gInf_c::isFade()) {
+            mDoGph_gInf_c::fadeIn(1.0f);
+        }
+
+        return frame;
+    }
+
+	return -1;
+}
+#else
 static int daMP_THPPlayerDrawCurrentFrame(const GXRenderModeObj* rmode, u32 x,
                                           u32 y, u32 polygonW, u32 polygonH) {
     s32 frame;
@@ -4084,6 +4200,7 @@ static int daMP_THPPlayerDrawCurrentFrame(const GXRenderModeObj* rmode, u32 x,
 
 	return -1;
 }
+#endif
 
 static int daMP_THPPlayerGetVideoInfo(THPVideoInfo* info) {
     if (daMP_ActivePlayer.open != 0) {
@@ -4241,28 +4358,13 @@ static void daMP_ActivePlayer_Main() {
 
 static void daMP_ActivePlayer_Draw() {
 #if TARGET_PC
-    u16 width = JUTVideo::getManager()->getFbWidth();
-    u16 height = JUTVideo::getManager()->getEfbHeight();
-
-    const auto rect = dusk::LayoutRect::FitRectInRect(
-        width,
-        height,
-        static_cast<f32>(daMP_videoInfo.xSize),
-        static_cast<f32>(daMP_videoInfo.ySize));
-
-    daMP_DrawPosX = static_cast<u32>(rect.PosX);
-    daMP_DrawPosY = static_cast<u32>(rect.PosY);
-
     daMP_THPPlayerSetVolume((dusk::getSettings().audio.masterVolume / 100.0f) * 127.0f, 0);
-#endif
 
+    int frame = daMP_THPPlayerDrawCurrentFrame(JUTVideo::getManager()->getRenderMode());
+#else
     int frame = daMP_THPPlayerDrawCurrentFrame(
         JUTVideo::getManager()->getRenderMode(),
         daMP_DrawPosX, daMP_DrawPosY,
-#if TARGET_PC
-        static_cast<u32>(rect.Width()),
-        static_cast<u32>(rect.Height()));
-#else
         daMP_videoInfo.xSize,
         daMP_videoInfo.ySize);
 #endif
