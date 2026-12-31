@@ -121,6 +121,7 @@ public:
         mIcon = append(mRoot, "mod-icon");
         mInactive = !mod.active;
         if (!mod.metadata.iconPath.empty()) {
+            mIcon->SetClass("icon-set", true);
             auto* image = append(mIcon, "mod-icon-image");
             image->SetProperty(
                 "decorator", fmt::format(R"(image-effects("{}" fill))",

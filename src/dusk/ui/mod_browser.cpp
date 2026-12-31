@@ -202,6 +202,7 @@ public:
             set_image(artImage, *mod.icon, 256);
         }
         if (mod.icon) {
+            icon->SetClass("icon-set", true);
             set_image(iconImage, *mod.icon, 128);
         }
         on_pressed(std::move(onOpen));

@@ -120,6 +120,10 @@ mod-icon {
     overflow: hidden;
 }
 
+mod-icon.icon-set {
+    decorator: initial;
+}
+
 mod-icon img,
 mod-icon-image {
     display: block;
