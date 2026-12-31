@@ -27,6 +27,7 @@ struct Query {
     int page = 1;
     bool thisDevice = true;
     bool includeNatives = true;
+    bool humanOnly = false;
 };
 
 struct Category {
@@ -71,6 +72,7 @@ struct Mod {
     std::string updatedAt;
     uint64_t packageSize = 0;
     bool containsNativeCode = false;
+    bool humanMade = false;
     std::vector<std::string> supportedPlatforms;
     std::optional<Image> icon;
     std::optional<Image> banner;

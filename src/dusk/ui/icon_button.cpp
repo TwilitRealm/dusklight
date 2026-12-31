@@ -46,6 +46,7 @@ const char* material_icon(std::string_view name) {
         {"description", "\uE873"},
         {"notes", "\uE26C"},
         {"resume", "\uF7D0"},
+        {"loyalty", "\uE89A"},
     };
     for (const auto& [key, glyph] : icons) {
         if (name == key) {

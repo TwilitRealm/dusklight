@@ -28,6 +28,7 @@ private:
         Category,
         Sort,
         Device,
+        HumanOnly,
         Results,
         Retry,
     };
