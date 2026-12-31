@@ -865,7 +865,11 @@ void daNpcMoiR_c::playMotion() {
     daNpcF_anmPlayData* pDat24[2] = {&dat24};
     daNpcF_anmPlayData dat25 = {ANM_LOOK_AROUND, mpHIO->m.common.morf_frame, 0};
     daNpcF_anmPlayData* pDat25[1] = {&dat25};
+#if AVOID_UB
+    daNpcF_anmPlayData dat26 = {ANM_STEP, 4.0f, 0};
+#else
     daNpcF_anmPlayData dat26 = {ANM_STEP, 4.0f, 1};
+#endif
     daNpcF_anmPlayData* pDat26[1] = {&dat26};
     daNpcF_anmPlayData dat27 = {ANM_NONE, mpHIO->m.common.morf_frame, 0};
     daNpcF_anmPlayData* pDat27[1] = {&dat27};
