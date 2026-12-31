@@ -505,7 +505,7 @@ void Overlay::update_pipeline_progress() {
         mLastQueuedPipelines = queuedPipelines;
         const auto noun = queuedPipelines == 1 ? "shader" : "shaders";
         set_text_content(
-            mPipelineProgressLabel, fmt::format("Compiling {} {}", queuedPipelines, noun));
+            mPipelineProgressLabel, fmt::format("Loading {} {}", queuedPipelines, noun));
     }
     mPipelineProgressBar->SetAttribute("value", progress);
 
