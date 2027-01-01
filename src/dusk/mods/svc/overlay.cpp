@@ -17,6 +17,9 @@
 #include <unordered_map>
 #include <utility>
 
+#include "dusk/io.hpp"
+#include "dusk/tphd/assets.hpp"
+
 using namespace std::string_literals;
 
 namespace dusk::mods::svc {
@@ -28,6 +31,7 @@ struct OverlayFileData {
     std::string bundlePath;
     std::shared_ptr<ModBundle> bundle;
     std::shared_ptr<const std::vector<u8>> buffer;
+    std::string hostPath;
 };
 
 // Keyed by the id passed to Aurora as per-file userdata. Guarded by s_overlayMutex: Aurora may
@@ -81,7 +85,7 @@ void find_overlay_files(std::vector<AuroraOverlayFile>& files, LoadedMod& mod,
         const auto size = mod.bundle->getFileSize(file);
 
         const auto id = s_nextOverlayId++;
-        s_overlayFiles.emplace(id, OverlayFileData{file, mod.bundle, nullptr});
+        s_overlayFiles.emplace(id, OverlayFileData{file, mod.bundle, nullptr, {}});
         claim_overlay_path(claims, overlayPath, mod);
         files.emplace_back(strdup(overlayPath.c_str()), reinterpret_cast<void*>(id), size);
     }
@@ -103,12 +107,26 @@ void append_runtime_overlays(std::vector<AuroraOverlayFile>& files, LoadedMod& m
         const auto id = s_nextOverlayId++;
 
         if (slot->buffer != nullptr) {
-            s_overlayFiles.emplace(id, OverlayFileData{{}, nullptr, slot->buffer});
+            s_overlayFiles.emplace(id, OverlayFileData{{}, nullptr, slot->buffer, {}});
         } else {
-            s_overlayFiles.emplace(id, OverlayFileData{slot->bundlePath, mod.bundle, nullptr});
+            s_overlayFiles.emplace(id, OverlayFileData{slot->bundlePath, mod.bundle, nullptr, {}});
         }
         claim_overlay_path(claims, slot->discPath, mod);
         files.emplace_back(strdup(slot->discPath.c_str()), reinterpret_cast<void*>(id), slot->size);
+    }
+}
+
+void append_tphd_overlays(std::vector<AuroraOverlayFile>& files) {
+    if (!dusk::tphd::is_enabled()) {
+        return;
+    }
+
+    for (const auto& asset : dusk::tphd::get_asset_overlays()) {
+        const auto id = s_nextOverlayId++;
+        s_overlayFiles.emplace(id, OverlayFileData{{}, nullptr, nullptr, asset.assetPath});
+
+        Log.debug("Registering TPHD asset: {}", asset.discPath);
+        files.emplace_back(strdup(asset.discPath.c_str()), reinterpret_cast<void*>(id), asset.size);
     }
 }
 
@@ -137,6 +155,16 @@ void* cbOpen(void* userdata) {
 
     if (fileData.buffer != nullptr) {
         return new OpenOverlayFile{.shared = std::move(fileData.buffer)};
+    }
+
+    if (!fileData.hostPath.empty()) {
+        try {
+            auto fileContents = io::FileStream::ReadAllBytes(fileData.hostPath);
+            return new OpenOverlayFile{.ownedData = std::move(fileContents)};
+        } catch (const std::runtime_error& e) {
+            Log.error("Failed to read overlay file {}: {}", fileData.hostPath, e.what());
+            return nullptr;
+        }
     }
 
     try {
@@ -196,6 +224,11 @@ void overlay_sync_files() {
     {
         std::lock_guard lock{s_overlayMutex};
         s_overlayFiles.clear();
+
+        if (dusk::tphd::is_enabled()) {
+            append_tphd_overlays(files);
+        }
+
         for (auto& mod : ModLoader::instance().active_mods()) {
             find_overlay_files(files, mod, claims);
             append_runtime_overlays(files, mod, claims);

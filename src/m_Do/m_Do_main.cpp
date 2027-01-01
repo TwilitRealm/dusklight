@@ -63,6 +63,7 @@
 #include "dusk/speedrun.h"
 #include "dusk/texture_replacements.hpp"
 #include "dusk/time.h"
+#include "dusk/tphd/assets.hpp"
 #include "dusk/ui/command_console.hpp"
 #include "dusk/ui/menu_bar.hpp"
 #include "dusk/ui/overlay.hpp"
@@ -704,6 +705,11 @@ int game_main(int argc, char* argv[]) {
         config.desiredBackend = ResolveDesiredBackend(parsed_arg_options);
         config.logCallback = borealis::log::aurora_callback();
         config.logLevel = borealis::log::to_aurora_level(startupLogLevel);
+        if (dusk::tphd::is_enabled()) {
+            config.mem1Size = 512 * 1024 * 1024;
+        } else {
+            config.mem1Size = 256 * 1024 * 1024;
+        }
         config.mem1Size = 256 * 1024 * 1024;
         config.mem2Size = 24 * 1024 * 1024;
         config.allowJoystickBackgroundEvents = dusk::getSettings().game.allowBackgroundInput;

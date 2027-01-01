@@ -29,6 +29,8 @@
 #include "m_Do/m_Do_lib.h"
 #include <cstring>
 
+#include "dusk/tphd/assets.hpp"
+
 #define MAKE_ITEM_PARAMS(itemNo, itemBitNo, param_2, param_3)                                      \
     ((itemNo & 0xFF) << 0x0 | (itemBitNo & 0xFF) << 0x8 | (param_2 & 0xFF) << 0x10 | (param_3 & 0xF) << 0x18)
 
@@ -737,7 +739,12 @@ u8 var_r30 = fopAcM::HeapAdjustEntry;
 
     u32 size = i_size & 0xFFFFFF;
 #if TARGET_PC
-    size *= 2;
+    // bigger size increase to account for tphd large asset sizes
+    if (dusk::tphd::is_enabled()) {
+        size *= 8;
+    } else {
+        size *= 2;
+    }
 #endif
     bool result = fopAcM_entrySolidHeap_(i_actor, i_heapCallback, size);
 #if DEBUG
