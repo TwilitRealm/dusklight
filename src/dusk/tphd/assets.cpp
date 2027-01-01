@@ -36,10 +36,13 @@ std::vector<AssetOverlay> get_asset_overlays() {
             relativePath.insert(0, "/");
         }
 
-        // for testing, only load specific assets
-        /*if (!relativePath.contains("res/Layout")) {
+        // for testing. TODO: title screen crashing
+        if (relativePath.contains("res/Stage/F_SP102")
+            || relativePath.contains("res/Layout/main2D")
+            || relativePath.contains("res/FieldMap/Field0")
+        ) {
             continue;
-        }*/
+        }
 
         const auto size = it.file_size();
         files.emplace_back(AssetOverlay{
